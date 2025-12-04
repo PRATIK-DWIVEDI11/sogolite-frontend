@@ -1,0 +1,62 @@
+<div class="survey-list-container">
+    <!-- Header -->
+    <div class="header">
+      <h1>SogoLite - Survey Builder</h1>
+      <button class="btn btn-primary" (click)="showCreateForm = !showCreateForm">
+        + Create New Survey
+      </button>
+    </div>
+  
+    <!-- Create Form -->
+    <div *ngIf="showCreateForm" class="create-form">
+      <div class="form-group">
+        <label>Survey Title *</label>
+        <input type="text" [(ngModel)]="newSurveyTitle" placeholder="Enter survey title" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newSurveyDescription" placeholder="Enter survey description"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-success" (click)="createSurvey()">Create</button>
+        <button class="btn btn-secondary" (click)="showCreateForm = false">Cancel</button>
+      </div>
+    </div>
+  
+    <!-- Surveys Grid -->
+    <div class="surveys-grid">
+      <div *ngFor="let survey of surveys" class="survey-card">
+        <div class="survey-header">
+          <h3>{{ survey.title }}</h3>
+          <span *ngIf="survey.isPublished" class="badge published">Published</span>
+          <span *ngIf="!survey.isPublished" class="badge draft">Draft</span>
+        </div>
+  
+        <p class="description">{{ survey.description }}</p>
+  
+        <div class="survey-meta">
+          <span>{{ survey.questionCount }} Questions</span>
+          <span>{{ survey.createdAt | date: 'short' }}</span>
+        </div>
+  
+        <div class="survey-actions">
+          <button class="btn btn-sm btn-primary" (click)="editSurvey(survey.id)">Edit</button>
+          <button 
+            class="btn btn-sm"
+            [class.btn-secondary]="survey.isPublished"
+            [class.btn-success]="!survey.isPublished"
+            (click)="publishSurvey(survey.id)"
+          >
+            {{ survey.isPublished ? 'Unpublish' : 'Publish' }}
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="deleteSurvey(survey.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Empty State -->
+    <div *ngIf="surveys.length === 0" class="empty-state">
+      <p>No surveys yet. Create one to get started!</p>
+    </div>
+  </div>
+  

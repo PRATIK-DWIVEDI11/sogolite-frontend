@@ -1,0 +1,283 @@
+.survey-builder-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+  
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+  }
+  
+  .header h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+  }
+  
+  .header .description {
+    margin: 0 0 20px 0;
+    opacity: 0.9;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .questions-section {
+    margin-bottom: 40px;
+  }
+  
+  .questions-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 100px;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+  }
+  
+  .question-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s;
+    cursor: grab;
+  }
+  
+  .question-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+  }
+  
+  .question-item.cdk-drag-preview {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0.95;
+  }
+  
+  .cdk-drop-list-dragging .question-item:hover {
+    transform: translateY(-2px);
+  }
+  
+  .question-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .drag-handle {
+    color: #999;
+    font-size: 16px;
+    cursor: grab;
+  }
+  
+  .question-number {
+    font-weight: bold;
+    color: #667eea;
+    min-width: 40px;
+  }
+  
+  .question-type-badge {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  
+  .question-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+  }
+  
+  .btn-icon {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+    padding: 5px;
+  }
+  
+  .btn-icon.edit:hover {
+    color: #667eea;
+  }
+  
+  .btn-icon.delete:hover {
+    color: #dc3545;
+  }
+  
+  .question-content {
+    margin-left: 60px;
+  }
+  
+  .question-text {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 16px;
+  }
+  
+  .question-meta {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .badge {
+    display: inline-block;
+    background: #ffeaa7;
+    color: #d63031;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  
+  .question-edit {
+    margin-left: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-group label {
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+  }
+  
+  .form-control {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  
+  .form-control:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #555;
+  }
+  
+  .checkbox input {
+    cursor: pointer;
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+  
+  .edit-actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .btn-primary {
+    background: #667eea;
+    color: white;
+  }
+  
+  .btn-primary:hover:not(:disabled) {
+    background: #5568d3;
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+  }
+  
+  .btn-secondary:hover:not(:disabled) {
+    background: #e0e0e0;
+  }
+  
+  .btn-success {
+    background: #10b981;
+    color: white;
+  }
+  
+  .btn-success:hover:not(:disabled) {
+    background: #059669;
+  }
+  
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .add-question-section {
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    padding: 25px;
+  }
+  
+  .add-question-section h3 {
+    margin-top: 0;
+    color: #333;
+  }
+  
+  .alert {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  
+  .alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+  

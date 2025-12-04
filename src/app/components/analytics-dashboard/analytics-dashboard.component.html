@@ -1,0 +1,179 @@
+<div class="analytics-container">
+  <div *ngIf="loading" class="loading">
+    <p>Loading analytics...</p>
+  </div>
+
+  <div *ngIf="!loading && survey" class="dashboard-content">
+    
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>{{ survey.title }}</h1>
+        <p class="subtitle">Response Analytics</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" (click)="exportToCsv()">
+          📥 Export CSV
+        </button>
+        <button class="btn btn-secondary" routerLink="/surveys">Back</button>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">{{ totalResponses }}</div>
+        <div class="stat-label">Total Responses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ completionRate }}%</div>
+        <div class="stat-label">Completion Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ survey.questionCount }}</div>
+        <div class="stat-label">Total Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-date">{{ lastResponseDate | date:'short' }}</div>
+        <div class="stat-label">Last Response</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button
+        class="tab-btn"
+        [class.active]="!showResponseDetail"
+        (click)="showResponseDetail = false"
+      >
+        Question Analysis
+      </button>
+
+      <button
+        class="tab-btn"
+        [class.active]="showResponseDetail && !selectedResponse"
+        (click)="showResponseDetail = true; selectedResponse = null"
+      >
+        All Responses
+      </button>
+    </div>
+
+    <!-- Question Analysis -->
+    <div *ngIf="!showResponseDetail" class="analysis-section">
+
+      <div *ngFor="let stat of questionStatsArray" class="question-analysis">
+        
+        <div class="question-header">
+          <h3>{{ stat.questionText }}</h3>
+          <span class="question-type">{{ stat.type }}</span>
+        </div>
+
+        <!-- Choice / Rating -->
+        <div
+          *ngIf="['MultipleChoice', 'Rating', 'Dropdown'].includes(stat.type)"
+          class="distribution-chart"
+        >
+          <div *ngFor="let item of stat.distributionArray" class="chart-item">
+            
+            <div class="option-label">{{ item[0] }}</div>
+
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                [style.width.%]="getDistributionPercentage(item[1])"
+              >
+                {{ item[1] }} ({{ getDistributionPercentage(item[1]) | number:'1.0-0' }}%)
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div
+          *ngIf="['ShortText', 'LongText'].includes(stat.type)"
+          class="text-responses"
+        >
+          <div *ngFor="let response of stat.responses; let i = index" class="response-item">
+            <span class="response-number">#{{ i + 1 }}</span>
+            <p>{{ response }}</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- All Responses -->
+    <div *ngIf="showResponseDetail && !selectedResponse" class="responses-section">
+      <h2>All Responses ({{ responses.length }})</h2>
+
+      <div class="responses-table">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Respondent</th>
+              <th>Email</th>
+              <th>Submitted</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let response of responses; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ response.respondentName }}</td>
+              <td>{{ response.respondentEmail }}</td>
+              <td>{{ response.submittedAt | date:'short' }}</td>
+              <td>
+                <button class="btn-link" (click)="viewResponseDetail(response)">
+                  View
+                </button>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div *ngIf="showResponseDetail && selectedResponse" class="response-detail-modal">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2>Response Details</h2>
+          <button class="close-btn" (click)="closeResponseDetail()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="respondent-info">
+            <p><strong>Name:</strong> {{ selectedResponse.respondentName }}</p>
+            <p><strong>Email:</strong> {{ selectedResponse.respondentEmail }}</p>
+            <p><strong>Submitted:</strong> {{ selectedResponse.submittedAt | date:'medium' }}</p>
+            <p><strong>IP:</strong> {{ selectedResponse.ipAddress }}</p>
+          </div>
+
+          <div class="answers">
+            <h3>Answers</h3>
+
+            <div *ngFor="let answer of selectedResponse.answers" class="answer-item">
+              <p class="answer-question">{{ answer.questionText }}</p>
+              <p class="answer-text">{{ answer.answerText }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="builder-container">
+  <div class="header">
+    <button class="btn-back" (click)="back()">← Back</button>
+    <h1>{{ survey?.title }}</h1>
+  </div>
+
+  <div *ngIf="survey" class="builder-content">
+    <!-- Add Question Form -->
+    <div class="add-question-section">
+      <h3>Add Question</h3>
+      <div class="form-group">
+        <input type="text" [(ngModel)]="newQuestion" placeholder="Enter question text" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <select [(ngModel)]="questionType">
+            <option *ngFor="let type of questionTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="isRequired" />
+          Required
+        </label>
+      </div>
+      <button class="btn btn-primary" (click)="addQuestion()">Add Question</button>
+    </div>
+
+    <!-- Questions List -->
+    <div class="questions-section">
+      <h2>Questions ({{ survey.questions.length }})</h2>
+      <div cdkDropList [cdkDropListData]="survey.questions" class="questions-list">
+        <div *ngFor="let q of survey.questions; let i = index" 
+             cdkDrag 
+             class="question-item">
+          <span class="q-number">Q{{ i + 1 }}</span>
+          <div class="q-content">
+            <p>{{ q.questionText }}</p>
+            <span class="q-type">{{ q.questionType }}</span>
+          </div>
+          <button class="btn-delete" (click)="deleteQuestion(q.id)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-success" (click)="back()">Save & Back</button>
+  </div>
+</div>
